@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>도서리뷰</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+<h1>도서정보</h1>
+
+<a href="/">도서목록</a>
+<hr>
+
+<!-- 선택한 도서의 상세 정보와 사진을 표시한다. -->
+<fieldset>
+<table>
+  <tr><td>제목</td><td><%= book.title %></td></tr>
+  <tr><td>저자</td><td><%= book.author %></td></tr>
+  <tr><td>출판사</td><td><%= book.publisher %></td></tr>
+  <tr><td>발행일자</td><td><%= formatDate(book.pub_date) %></td></tr>
+  <tr><td>쪽수</td><td><%= book.tot_page %> 페이지</td></tr>
+  <tr><td>ISBN</td><td><%= book.isbn %></td></tr>
+  <tr><td>정가</td><td><%= book.price %> 원</td></tr>
+  <tr><td>도서사진</td><td>
+    <% if (book.image) { %><img src="/images/<%= book.image %>" width="180"><% } %>
+  </td></tr>
+</table>
+</fieldset>
+
+<hr>
+<!-- 선택한 도서에 작성된 리뷰를 번호순으로 표시한다. -->
+<h3>도서 리뷰 리스트</h3>
+<table width="100%" border="1">
+  <tr><th>번호</th><th>작성자</th><th>내용</th></tr>
+  <% reviews.forEach(function(review) { %>
+    <tr>
+      <td><%= review.review_no %></td>
+      <td><%= review.writer %></td>
+      <td><%= review.content %></td>
+    </tr>
+  <% }); %>
+</table>
+
+<hr>
+<!-- 새 리뷰 내용을 해당 도서 번호와 함께 POST 방식으로 전송한다. -->
+<form method="post" action="/review/<%= book.book_id %>">
+  <fieldset>
+    <legend>리뷰 입력 데이터</legend>
+    <table>
+      <tr><td>작성자</td><td><input type="text" name="writer" size="30" required></td></tr>
+      <tr><td>내용</td><td><textarea name="content" rows="5" cols="50" required></textarea></td></tr>
+    </table>
+    <input type="submit" value="제출">
+  </fieldset>
+</form>
+<!-- 모든 화면 하단의 학번과 이름 -->
+<hr>
+<footer>Copyright 202210123 이태경</footer>
+</body>
+</html>

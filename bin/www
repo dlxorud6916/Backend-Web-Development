@@ -1,0 +1,76 @@
+#!/usr/bin/env node
+
+/**
+ * Module dependencies.
+ */
+
+var dotenv = require('dotenv');
+dotenv.config();
+
+// Express 애플리케이션과 서버 실행에 필요한 모듈을 불러온다.
+var app = require('../app');
+var debug = require('debug')('bookreview:server');
+var http = require('http');
+
+// 환경 설정에서 포트를 읽고 Express 앱에 저장한다.
+var port = normalizePort(process.env.PORT || '52273');
+app.set('port', port);
+
+// Express 앱을 실행할 HTTP 서버를 만든다.
+var server = http.createServer(app);
+
+// 지정된 포트에서 요청을 기다리고 오류 및 실행 상태를 처리한다.
+server.listen(port);
+server.on('error', onError);
+server.on('listening', onListening);
+
+// 포트 값을 숫자 또는 파이프 이름으로 변환한다.
+function normalizePort(val) {
+  var port = parseInt(val, 10);
+
+  if (isNaN(port)) {
+    // named pipe
+    return val;
+  }
+
+  if (port >= 0) {
+    // port number
+    return port;
+  }
+
+  return false;
+}
+
+// 서버 실행 중 발생한 오류를 확인해 안내하고 종료한다.
+function onError(error) {
+  if (error.syscall !== 'listen') {
+    throw error;
+  }
+
+  var bind = typeof port === 'string'
+    ? 'Pipe ' + port
+    : 'Port ' + port;
+
+  // handle specific listen errors with friendly messages
+  switch (error.code) {
+    case 'EACCES':
+      console.error(bind + ' requires elevated privileges');
+      process.exit(1);
+      break;
+    case 'EADDRINUSE':
+      console.error(bind + ' is already in use');
+      process.exit(1);
+      break;
+    default:
+      throw error;
+  }
+}
+
+// 서버가 요청을 받을 준비가 되면 포트를 기록한다.
+function onListening() {
+  var addr = server.address();
+  var bind = typeof addr === 'string'
+    ? 'pipe ' + addr
+    : 'port ' + addr.port;
+  debug('Listening on ' + bind);
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>도서수정</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+<h1>도서 정보 수정 페이지</h1>
+
+<a href="/">도서 목록</a>
+<hr>
+<!-- 기존 도서 정보를 표시하고 수정 결과를 POST 방식으로 전송한다. -->
+<form method="post" action="/edit/<%= data.book_id %>" enctype="multipart/form-data">
+  <fieldset>
+    <legend>수정데이터</legend>
+    <table>
+      <tr><td>BookId</td><td><input type="text" value="<%= data.book_id %>" size="10" disabled></td></tr>
+      <tr><td>제목</td><td><input type="text" name="title" value="<%= data.title %>" size="50" required></td></tr>
+      <tr><td>저자</td><td><input type="text" name="author" value="<%= data.author %>" size="30" required></td></tr>
+      <tr><td>출판사</td><td><input type="text" name="publisher" value="<%= data.publisher %>" size="30" required></td></tr>
+      <tr><td>발행일자</td><td><input type="date" name="pub_date" value="<%= data.pub_date %>" required></td></tr>
+      <tr><td>쪽수</td><td><input type="number" name="tot_page" value="<%= data.tot_page %>" required> 페이지</td></tr>
+      <tr><td>ISBN</td><td><input type="text" name="isbn" value="<%= data.isbn %>" size="15" required></td></tr>
+      <tr><td>정가</td><td><input type="number" name="price" value="<%= data.price %>" required> 원</td></tr>
+      <tr><td>도서사진</td><td>
+        <% if (data.image) { %><img src="/images/<%= data.image %>" width="120"><br><% } %>
+        <input type="file" name="image" accept="image/*">
+      </td></tr>
+    </table>
+    <input type="submit" value="제출">
+  </fieldset>
+</form>
+<!-- 모든 화면 하단의 학번과 이름 -->
+<hr>
+<footer>Copyright 202210123 이태경</footer>
+</body>
+</html>

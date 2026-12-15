@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>도서 목록 페이지</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+<h1>보유 도서 목록</h1>
+
+<!-- 도서 추가 화면으로 이동하는 링크 -->
+<a href="/insert">도서추가</a>
+
+<!-- 도서명, 저자, 출판사 검색 -->
+<form method="post" action="/">
+  <table>
+    <tr>
+      <td><input type="text" name="title" size="30" value="<%= titleText %>" placeholder="제목 검색"></td>
+      <td><input type="text" name="author" size="20" value="<%= authorText %>" placeholder="저자 검색"></td>
+      <td><input type="text" name="publisher" size="20" value="<%= publisherText %>" placeholder="출판사 검색"></td>
+      <td><input type="submit" value="검색"></td>
+    </tr>
+  </table>
+</form>
+
+<hr>
+<!-- 도서별 수정, 삭제, 상세 정보 링크와 기본 정보를 표시한다. -->
+<table width="100%" border="1">
+  <tr>
+    <th>삭제</th>
+    <th>수정</th>
+    <th>번호</th>
+    <th>제목</th>
+    <th>저자</th>
+    <th>출판사</th>
+    <th>발행일</th>
+  </tr>
+  <% data.forEach(function(item) { %>
+    <tr>
+      <td><a href="/delete/<%= item.book_id %>">삭제</a></td>
+      <td><a href="/edit/<%= item.book_id %>">수정</a></td>
+      <td><%= item.book_id %></td>
+      <td><a href="/review/<%= item.book_id %>"><%= item.title %></a></td>
+      <td><%= item.author %></td>
+      <td><%= item.publisher %></td>
+      <td><%= formatDate(item.pub_date) %></td>
+    </tr>
+  <% }); %>
+</table>
+<!-- 모든 화면 하단의 학번과 이름 -->
+<hr>
+<footer>Copyright 202210123 이태경</footer>
+</body>
+</html>

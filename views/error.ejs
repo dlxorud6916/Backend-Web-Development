@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>오류 페이지</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+<!-- 서버에서 전달된 오류 메시지와 상태 코드를 보여준다. -->
+<h1><%= message %></h1>
+<h2><%= error.status %></h2>
+<pre><%= error.stack %></pre>
+<!-- 오류 화면 하단의 학번과 이름 -->
+<hr>
+<footer>Copyright 202210123 이태경</footer>
+</body>
+</html>
